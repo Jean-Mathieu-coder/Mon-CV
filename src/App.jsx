@@ -272,9 +272,27 @@ export default function App() {
 
   const handleContactSubmit = async (e) => {
     e.preventDefault()
+
+    // 1. Anti-spam & Rate-limiting : Cooldown de 60 secondes par navigateur
+    const lastSent = localStorage.getItem('last_contact_ts')
+    if (lastSent) {
+      const elapsed = Math.floor((Date.now() - parseInt(lastSent, 10)) / 1000)
+      if (elapsed < 60) {
+        setFormStatus('error')
+        setFormErrorMsg(`Pour éviter les envois répétés, veuillez patienter encore ${60 - elapsed} seconde(s) avant d'envoyer un nouveau message.`)
+        return
+      }
+    }
+
     setFormLoading(true)
     setFormStatus(null)
     setFormErrorMsg('')
+
+    // Validation et nettoyage des entrées
+    const cleanName = formData.name.trim().slice(0, 100)
+    const cleanEmail = formData.email.trim().slice(0, 120)
+    const cleanSubject = formData.subject.trim().slice(0, 150)
+    const cleanMessage = formData.message.trim().slice(0, 2500)
 
     try {
       const response = await fetch("https://formsubmit.co/ajax/jeanmathieugomado3@gmail.com", {
@@ -284,11 +302,11 @@ export default function App() {
           'Accept': 'application/json'
         },
         body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          subject: formData.subject,
-          message: formData.message,
-          _subject: `Nouveau message Portfolio CV — ${formData.subject} (${formData.name})`,
+          name: cleanName,
+          email: cleanEmail,
+          subject: cleanSubject,
+          message: cleanMessage,
+          _subject: `Nouveau message Portfolio CV — ${cleanSubject} (${cleanName})`,
           _template: 'table',
           _captcha: 'false'
         })
@@ -296,6 +314,8 @@ export default function App() {
 
       const data = await response.json()
       if (response.ok || data.success === "true" || data.success === true) {
+        // Enregistre l'horodatage pour le cooldown de sécurité
+        localStorage.setItem('last_contact_ts', Date.now().toString())
         setFormStatus('success')
         setFormData({
           name: '',
@@ -1209,6 +1229,7 @@ export default function App() {
                     <input
                       type="text"
                       required
+                      maxLength={100}
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="Ex: Entreprise / Responsable RH"
@@ -1224,6 +1245,7 @@ export default function App() {
                       <input
                         type="email"
                         required
+                        maxLength={120}
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="nom@domaine.com"
@@ -1249,12 +1271,14 @@ export default function App() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono font-medium text-graphite/80 mb-1.5">
-                      Message
+                    <label className="block text-xs font-mono font-medium text-graphite/80 mb-1.5 flex justify-between">
+                      <span>Message</span>
+                      <span className="text-[10px] text-graphite/50 font-normal">{formData.message.length}/2500</span>
                     </label>
                     <textarea
                       rows={4}
                       required
+                      maxLength={2500}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Décrivez votre besoin ou votre projet..."
