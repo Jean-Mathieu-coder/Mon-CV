@@ -18,7 +18,6 @@ import {
   FileSpreadsheet,
   Building2,
   Send,
-  MessageCircle,
   Play,
   Pause,
   Printer,
@@ -30,6 +29,23 @@ import {
 
 gsap.registerPlugin(ScrollTrigger)
 
+// Official authentic WhatsApp SVG icon (marque officielle avec combiné téléphonique dans la bulle)
+function WhatsAppIcon({ size = 20, className = "" }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.652-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.197 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.421q-.015 0-.032 0a9.88 9.88 0 0 1-5.029-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+    </svg>
+  )
+}
+
 export default function App() {
   const mainRef = useRef(null)
   const navRef = useRef(null)
@@ -38,11 +54,11 @@ export default function App() {
   const [navScrolled, setNavScrolled] = useState(false)
   const [showCvModal, setShowCvModal] = useState(false)
 
-  // Real Email Form submission states
+  // Real Email Form submission states (Objet vide par défaut pour obliger le choix)
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    subject: 'Mission de Gestion Financière',
+    subject: '',
     message: ''
   })
   const [formLoading, setFormLoading] = useState(false)
@@ -320,7 +336,7 @@ export default function App() {
         setFormData({
           name: '',
           email: '',
-          subject: 'Mission de Gestion Financière',
+          subject: '',
           message: ''
         })
       } else {
@@ -479,10 +495,10 @@ export default function App() {
               href={whatsAppUrl}
               target="_blank"
               rel="noreferrer"
-              className="btn-magnetic flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-medium text-sm border border-white/20 backdrop-blur-sm transition-all"
+              className="btn-magnetic flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-medium text-sm border border-white/20 backdrop-blur-sm transition-all"
             >
-              <MessageCircle size={18} className="text-emerald-400" />
-              Échanger sur WhatsApp
+              <WhatsAppIcon size={19} className="text-[#25D366]" />
+              <span>Échanger sur WhatsApp</span>
             </a>
 
           </div>
@@ -1157,15 +1173,15 @@ export default function App() {
                     rel="noreferrer"
                     className="flex items-center gap-4 p-4 rounded-2rem bg-neige hover:bg-emerald-50 transition-colors interactive-lift group border border-emerald-500/20"
                   >
-                    <div className="w-12 h-12 rounded-full bg-emerald-500/15 text-emerald-600 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                      <MessageCircle size={20} />
+                    <div className="w-12 h-12 rounded-full bg-[#25D366]/15 text-[#25D366] flex items-center justify-center shrink-0 group-hover:bg-[#25D366] group-hover:text-white transition-colors">
+                      <WhatsAppIcon size={22} />
                     </div>
                     <div>
                       <span className="text-xs font-mono text-emerald-700 font-semibold block">WhatsApp / Téléphone</span>
                       <strong className="text-sm font-sans text-[#23262D] font-semibold">
                         +228 96 27 38 44
                       </strong>
-                      <span className="block text-[11px] font-mono text-emerald-600 mt-0.5">
+                      <span className="block text-[11px] font-mono text-[#25D366] mt-0.5 font-medium">
                         &rarr; Ouvrir la discussion WhatsApp
                       </span>
                     </div>
@@ -1259,13 +1275,19 @@ export default function App() {
                       <select
                         value={formData.subject}
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                        className="w-full px-4 py-3 rounded-2xl bg-white border border-graphite/10 text-sm focus:outline-none focus:border-corail transition-colors"
+                        required
+                        className={`w-full px-4 py-3 rounded-2xl bg-white border border-graphite/10 text-sm focus:outline-none focus:border-corail transition-colors cursor-pointer ${
+                          !formData.subject ? 'text-graphite/45 font-normal' : 'text-[#23262D] font-medium'
+                        }`}
                       >
-                        <option>Mission de Gestion Financière</option>
-                        <option>Formation Excel Avancé / Logiciels</option>
-                        <option>Inclusion Financière & Accompagnement PME</option>
-                        <option>Projet Multimédia & IA</option>
-                        <option>Autre opportunité</option>
+                        <option value="" disabled hidden>
+                          -- Sélectionnez un objet dans la liste --
+                        </option>
+                        <option value="Mission de Gestion Financière">Mission de Gestion Financière</option>
+                        <option value="Formation Excel Avancé / Logiciels">Formation Excel Avancé / Logiciels</option>
+                        <option value="Inclusion Financière & Accompagnement PME">Inclusion Financière & Accompagnement PME</option>
+                        <option value="Projet Multimédia & IA">Projet Multimédia & IA</option>
+                        <option value="Autre opportunité">Autre opportunité</option>
                       </select>
                     </div>
                   </div>
@@ -1316,9 +1338,10 @@ export default function App() {
                           href={whatsAppUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="px-3.5 py-1.5 rounded-full bg-emerald-600 text-white font-semibold text-[11px] hover:bg-emerald-700 transition-colors"
+                          className="px-3.5 py-1.5 rounded-full bg-[#25D366] text-white font-semibold text-[11px] hover:bg-[#20ba59] transition-colors flex items-center gap-1.5"
                         >
-                          Transmettre sur WhatsApp
+                          <WhatsAppIcon size={14} />
+                          <span>Transmettre sur WhatsApp</span>
                         </a>
                       </div>
                     </div>
