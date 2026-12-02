@@ -66,8 +66,8 @@ export default function App() {
   const [formStatus, setFormStatus] = useState(null) // null | 'success' | 'error'
   const [formErrorMsg, setFormErrorMsg] = useState('')
 
-  // Clé Web3Forms optionnelle (délivrabilité optimale en boîte de réception AWS SES)
-  const web3FormsAccessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || ''
+  // Clé publique Web3Forms (délivrabilité certifiée AWS SES directement en boîte de réception)
+  const web3FormsAccessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '1479d196-28a8-45be-9f15-a2947bd9ef5c'
 
   // Real Audio player state for "Hymne CCACJ"
   const [isPlayingAudio, setIsPlayingAudio] = useState(false)
