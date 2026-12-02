@@ -59,11 +59,15 @@ export default function App() {
     name: '',
     email: '',
     subject: '',
-    message: ''
+    message: '',
+    botcheck: ''
   })
   const [formLoading, setFormLoading] = useState(false)
   const [formStatus, setFormStatus] = useState(null) // null | 'success' | 'error'
   const [formErrorMsg, setFormErrorMsg] = useState('')
+
+  // Clé Web3Forms optionnelle (délivrabilité optimale en boîte de réception AWS SES)
+  const web3FormsAccessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || ''
 
   // Real Audio player state for "Hymne CCACJ"
   const [isPlayingAudio, setIsPlayingAudio] = useState(false)
@@ -289,6 +293,11 @@ export default function App() {
   const handleContactSubmit = async (e) => {
     e.preventDefault()
 
+    // Protection Honeypot : bloque silencieusement les robots qui remplissent les champs cachés
+    if (formData.botcheck) {
+      return
+    }
+
     // 1. Anti-spam & Rate-limiting : Cooldown de 60 secondes par navigateur
     const lastSent = localStorage.getItem('last_contact_ts')
     if (lastSent) {
@@ -300,36 +309,71 @@ export default function App() {
       }
     }
 
-    setFormLoading(true)
-    setFormStatus(null)
-    setFormErrorMsg('')
-
     // Validation et nettoyage des entrées
     const cleanName = formData.name.trim().slice(0, 100)
     const cleanEmail = formData.email.trim().slice(0, 120)
     const cleanSubject = formData.subject.trim().slice(0, 150)
     const cleanMessage = formData.message.trim().slice(0, 2500)
 
+    if (!cleanName || !cleanEmail || !cleanSubject || !cleanMessage) {
+      setFormStatus('error')
+      setFormErrorMsg("Veuillez renseigner tous les champs requis avant l'envoi.")
+      return
+    }
+
+    setFormLoading(true)
+    setFormStatus(null)
+    setFormErrorMsg('')
+
     try {
-      const response = await fetch("https://formsubmit.co/ajax/jeanmathieugomado3@gmail.com", {
-        method: "POST",
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify({
-          name: cleanName,
-          email: cleanEmail,
-          subject: cleanSubject,
-          message: cleanMessage,
-          _subject: `Nouveau message Portfolio CV — ${cleanSubject} (${cleanName})`,
-          _template: 'table',
-          _captcha: 'false'
+      let response
+      if (web3FormsAccessKey) {
+        // Voie prioritaire haute délivrabilité (Web3Forms / AWS SES avec Reply-To propre)
+        response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            access_key: web3FormsAccessKey,
+            from_name: "Portfolio Yawo Jean-Mathieu GOMADO",
+            subject: `[Portfolio CV] ${cleanSubject} - ${cleanName}`,
+            replyto: cleanEmail,
+            name: cleanName,
+            email: cleanEmail,
+            objet: cleanSubject,
+            message: cleanMessage,
+            botcheck: false
+          })
         })
-      })
+      } else {
+        // Voie FormSubmit optimisée anti-spam Gmail :
+        // _template: 'basic' évite le HTML table lourd souvent classé en spam par Gmail,
+        // _replyto force la réponse directe sans usurper l'adresse From,
+        // _honey active le piège anti-bot côté serveur.
+        response = await fetch("https://formsubmit.co/ajax/jeanmathieugomado3@gmail.com", {
+          method: "POST",
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            Nom: cleanName,
+            email: cleanEmail,
+            _replyto: cleanEmail,
+            Objet: cleanSubject,
+            Message: cleanMessage,
+            _subject: `[Portfolio CV] ${cleanSubject} - ${cleanName}`,
+            _template: 'basic',
+            _honey: formData.botcheck,
+            _captcha: 'false'
+          })
+        })
+      }
 
       const data = await response.json()
-      if (response.ok || data.success === "true" || data.success === true) {
+      if (response.ok && (data.success === "true" || data.success === true)) {
         // Enregistre l'horodatage pour le cooldown de sécurité
         localStorage.setItem('last_contact_ts', Date.now().toString())
         setFormStatus('success')
@@ -337,7 +381,8 @@ export default function App() {
           name: '',
           email: '',
           subject: '',
-          message: ''
+          message: '',
+          botcheck: ''
         })
       } else {
         throw new Error(data.message || "Erreur de transmission")
@@ -1347,6 +1392,18 @@ export default function App() {
                   <p className="text-xs text-graphite/70 mb-4">
                     Une réponse vous sera apportée sous 24h ouvrées.
                   </p>
+
+                  {/* Champ honeypot anti-robot invisible pour les visiteurs réels */}
+                  <input
+                    type="text"
+                    name="_honey"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    value={formData.botcheck}
+                    onChange={(e) => setFormData({ ...formData, botcheck: e.target.value })}
+                    className="hidden"
+                  />
 
                   <div>
                     <label className="block text-xs font-mono font-medium text-graphite/80 mb-1.5">
