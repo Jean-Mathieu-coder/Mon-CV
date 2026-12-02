@@ -5,26 +5,26 @@ import {
   ArrowUpRight,
   Download,
   Mail,
-  Phone,
   MapPin,
   Briefcase,
   GraduationCap,
   Sparkles,
   CheckCircle2,
   TrendingUp,
-  Video,
   Music,
   Code,
   FileSpreadsheet,
-  Building2,
   Send,
   Play,
   Pause,
-  Printer,
-  X,
   Volume2,
   Loader2,
-  AlertCircle
+  AlertCircle,
+  ShieldCheck,
+  Award,
+  Globe,
+  Languages,
+  BookOpen
 } from 'lucide-react'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -70,7 +70,7 @@ export default function App() {
   const [audioDuration, setAudioDuration] = useState(0)
   const [audioCurrentTime, setAudioCurrentTime] = useState(0)
 
-  const cvPdfPath = "/CV_GOMADO_Yawo_Jean_Mathieu.pdf"
+  const cvPdfPath = "/CV_GOMADO_Jean-Mathieu.pdf"
   const whatsAppUrl = "https://wa.me/22896273844?text=Bonjour%20Yawo%20Jean-Mathieu,%20j'ai%20consult%C3%A9%20votre%20portfolio%20et%20souhaiterais%20%C3%A9changer%20avec%20vous."
   const emailAddress = "jeanmathieugomado3@gmail.com"
 
@@ -390,7 +390,7 @@ export default function App() {
           {/* Direct PDF Download button */}
           <a
             href={cvPdfPath}
-            download="CV_GOMADO_Yawo_Jean-Mathieu.pdf"
+            download="CV_GOMADO_Jean-Mathieu.pdf"
             className="btn-magnetic flex items-center gap-2 px-4 py-2 rounded-full bg-corail text-white text-xs font-semibold shadow-coral-glow hover:bg-corail-hover cursor-pointer"
             title="Télécharger mon CV au format PDF officiel"
           >
@@ -426,7 +426,7 @@ export default function App() {
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
             </span>
             <span className="text-xs font-mono uppercase tracking-widest text-white/90">
-              Gérant de Cabinet &bull; Lomé, Togo
+              Comptable &bull; Audit Interne &bull; Gérant de Cabinet
             </span>
           </div>
 
@@ -456,19 +456,19 @@ export default function App() {
 
           {/* Professional title */}
           <p className="hero-subtitle font-serif italic text-2xl sm:text-3xl md:text-4xl text-corail font-normal max-w-2xl mb-8">
-            Comptable, Gérant de Cabinet en Inclusion Financière & Entrepreneur Web
+            Comptable - Audit Interne, Gérant de Cabinet & Entrepreneur Web
           </p>
 
           {/* Monospace 3 stats indicator */}
           <div className="hero-stat-item flex flex-wrap items-center justify-center gap-3 sm:gap-6 font-mono text-xs sm:text-sm text-white/90 mb-10 py-3.5 px-6 rounded-2rem bg-white/10 border border-white/15 backdrop-blur-md">
             <span className="flex items-center gap-2">
               <Briefcase size={14} className="text-corail" />
-              <strong className="text-white font-semibold">3+ Années</strong> d'Expérience & Études
+              <strong className="text-white font-semibold">5+ Ans</strong> d'Expérience
             </span>
             <span className="text-corail/60 hidden sm:inline">|</span>
             <span className="flex items-center gap-2">
-              <Building2 size={14} className="text-corail" />
-              <strong className="text-white font-semibold">Gérant</strong> de Cabinet
+              <Globe size={14} className="text-corail" />
+              <strong className="text-white font-semibold">Missions</strong> Togo, Mali & RDC
             </span>
             <span className="text-corail/60 hidden sm:inline">|</span>
             <span className="flex items-center gap-2">
@@ -483,7 +483,7 @@ export default function App() {
             {/* Bouton Télécharger le vrai PDF */}
             <a
               href={cvPdfPath}
-              download="CV_GOMADO_Yawo_Jean-Mathieu.pdf"
+              download="CV_GOMADO_Jean-Mathieu.pdf"
               className="btn-magnetic flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-corail text-white font-semibold text-sm shadow-coral-glow hover:bg-corail-hover cursor-pointer"
             >
               <Download size={18} />
@@ -534,15 +534,15 @@ export default function App() {
               <div className="mt-8 pt-8 border-t border-graphite/10 flex flex-col gap-4 font-mono text-xs text-graphite/80">
                 <div className="flex items-center gap-3">
                   <span className="w-2 h-2 rounded-full bg-corail" />
-                  <span>Bac Scientifique Série D (Juillet 2019)</span>
+                  <span>Baccalauréat Série D (Juillet 2019)</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="w-2 h-2 rounded-full bg-corail" />
-                  <span>Licence en Comptabilité Contrôle Audit (2023) — FASEG</span>
+                  <span>Licence Sciences de Gestion - CCA (Déc. 2023)</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="w-2 h-2 rounded-full bg-corail" />
-                  <span>Gérant de Cabinet (Juin 2025 - Présent)</span>
+                  <span>Gérant de Cabinet DS Consulting (Juin 2025 - Présent)</span>
                 </div>
               </div>
             </div>
@@ -555,16 +555,15 @@ export default function App() {
             {/* Right column: Detailed presentation */}
             <div className="about-reveal lg:col-span-7 flex flex-col gap-6 text-graphite/90 text-lg sm:text-xl leading-relaxed">
               <p className="font-medium text-[#23262D] text-xl sm:text-2xl leading-relaxed">
-                Diplômé en sciences (Bac D) puis titulaire d'une <span className="text-corail font-semibold">Licence en Comptabilité Contrôle Audit</span> à l'Université de Lomé (FASEG), je conçois la gestion financière non pas comme de simples colonnes de chiffres, mais comme le moteur fondamental de l'autonomie et de la prospérité économique.
+                Comptable titulaire d'une <span className="text-corail font-semibold">Licence en Comptabilité, Contrôle et Audit</span> à l'Université de Lomé (FASEG), je capitalise <strong className="text-[#23262D] font-bold">plus de 5 ans d'expérience</strong> en comptabilité générale, fiscalité, rapprochements bancaires, élaboration des états financiers et audit interne.
               </p>
 
               <p>
-                Mon parcours s'est enrichi sur le terrain au sein de structures d'audit et d'enseignement de référence telles que le <strong className="text-[#23262D] font-semibold">Cabinet Afric Audit and Accounting (Cabinet 3A)</strong>, la <strong className="text-[#23262D] font-semibold">Société des Postes du Togo</strong>, ainsi que chez <strong className="text-[#23262D] font-semibold">LE RECORD</strong> en tant que Comptable et Formateur en logiciel comptable. Ces années de pratique m'ont forgé une rigueur absolue dans les clôtures, la fiscalité (TVA, impôts) et la conformité SYSCOHADA.
+                Mon parcours s'est forgé sur le terrain au sein du cabinet <strong className="text-[#23262D] font-semibold">AFRIC AUDIT AND ACCOUNTING</strong> (audit interne, contrôle de conformité LAB/FT et gestion de projets) ainsi que chez <strong className="text-[#23262D] font-semibold">LE RECORD</strong> en tant que Comptable et Formateur en logiciel comptable — où j'ai formé <strong className="text-[#23262D] font-semibold">plus de 500 étudiants</strong> à l'informatique bureautique et aux logiciels comptables tout en assurant la conformité SYSCOHADA.
               </p>
 
-              {/* Paragraphe exact corrigé */}
               <p className="bg-corail/5 border-l-4 border-corail p-5 rounded-r-2xl font-normal text-graphite">
-                « Depuis juin 2025, je franchis un cap majeur en tant que Gérant d’un cabinet dédié à l'Inclusion Financière à Lomé. Nous accompagnons les microfinances, PME/PMI, et structures émergentes à accéder aux financements et à fiabiliser leur gouvernance financière. »
+                « Depuis juin 2025, j'assure la gérance du <strong className="text-[#23262D]">Cabinet DS Consulting</strong> à Lomé : pilotage de missions de conseil au Togo, au Mali et en RDC, rédaction d'offres techniques et financières sur appels d'offres, coordination de consultants et accompagnement en inclusion financière. »
               </p>
 
               <div className="p-8 rounded-2.5rem bg-white border border-graphite/5 shadow-subtle mt-4">
@@ -574,10 +573,10 @@ export default function App() {
                   </div>
                   <div>
                     <h3 className="font-sans font-bold text-[#23262D] text-lg mb-2">
-                      L'Alliance de la Rigueur Comptable et du Digital IA
+                      Leadership, Fiabilité Financière & Innovation Digitale IA
                     </h3>
                     <p className="text-base text-graphite/80 leading-normal">
-                      Formateur reconnu en bureautique, logiciels de comptabilité (Sage 100, SAARI) et en <em>Excel Avancé appliqué à la Gestion</em>, j'évolue également avec passion dans le digital : création de contenus vidéo faceless sur TikTok, production multimédia, composition musicale de A à Z avec l'IA et conception de solutions web.
+                      Leadership, sens de l'organisation et capacité à travailler sous pression, au service d'organisations exigeantes en fiabilité financière et performance. En parallèle, je déploie des compétences complémentaires en <em>Excel avancé</em>, Canva, Photoshop, production vidéo, stratégie de contenu, conception web, outils d'automatisation par IA et composition musicale IA.
                     </p>
                   </div>
                 </div>
@@ -616,7 +615,7 @@ export default function App() {
 
             <div className="space-y-12 md:space-y-16">
 
-              {/* Expérience 1: Gérant de Cabinet - Cabinet DS Consulting */}
+              {/* Expérience 1: Gérant de cabinet et créateur de contenu - Cabinet DS Consulting */}
               <div className="experience-card-item relative flex flex-col md:flex-row items-center">
                 <div className="timeline-dot-0 absolute left-5 md:left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-white border-4 border-corail shadow-coral-glow z-10" />
 
@@ -626,18 +625,18 @@ export default function App() {
                       Juin 2025 — Aujourd'hui
                     </span>
                     <h3 className="font-sans font-bold text-2xl text-[#23262D] mb-1">
-                      Gérant de Cabinet & Créateur de Contenus
+                      Gérant de cabinet et créateur de contenu
                     </h3>
                     <p className="font-sans font-semibold text-corail text-sm mb-4">
                       Cabinet DS Consulting &bull; Lomé, Togo
                     </p>
                     <p className="text-graphite/80 text-sm leading-relaxed mb-4">
-                      Pilotage complet du cycle de vie des missions de conseil, de la planification à la livraison. Mise en place des procédures internes, offres techniques et financières, négociation des contrats clients et tenue de la comptabilité du cabinet.
+                      Pilotage du cycle de vie des missions de conseil (Togo, Mali hors site et deux missions en RDC hors site). Rédaction d'offres techniques et financières sur appels d'offres publics/privés, négociation des contrats clients, coordination de consultants externes, amélioration des procédures internes et tenue de la comptabilité du cabinet.
                     </p>
                     <div className="flex flex-wrap gap-2 md:justify-end">
+                      <span className="text-[11px] font-mono bg-neige px-2.5 py-1 rounded-lg text-graphite/70">Appels d'Offres</span>
+                      <span className="text-[11px] font-mono bg-neige px-2.5 py-1 rounded-lg text-graphite/70">Togo &bull; Mali &bull; RDC</span>
                       <span className="text-[11px] font-mono bg-neige px-2.5 py-1 rounded-lg text-graphite/70">Inclusion Financière</span>
-                      <span className="text-[11px] font-mono bg-neige px-2.5 py-1 rounded-lg text-graphite/70">Conseil PME/PMI</span>
-                      <span className="text-[11px] font-mono bg-neige px-2.5 py-1 rounded-lg text-graphite/70">Stratégie</span>
                     </div>
                   </div>
                 </div>
@@ -656,47 +655,47 @@ export default function App() {
                 <div className="w-full md:w-[45%] md:pl-10 pl-12">
                   <div className="card-experience p-8 rounded-2.5rem bg-white border border-graphite/5 shadow-subtle hover:border-corail/40">
                     <span className="inline-block px-3.5 py-1 rounded-full bg-corail/10 text-corail font-mono text-xs font-semibold mb-3">
-                      Oct. 2023 — Avr. 2025
+                      Octobre 2023 — Avril 2025
                     </span>
                     <h3 className="font-sans font-bold text-2xl text-[#23262D] mb-1">
-                      Comptable et Formateur en Logiciel Comptable
+                      Comptable et formateur en logiciel comptable
                     </h3>
                     <p className="font-sans font-semibold text-corail text-sm mb-4">
                       LE RECORD &bull; Lomé, Togo
                     </p>
                     <p className="text-graphite/80 text-sm leading-relaxed mb-4">
-                      Formation des étudiants en bureautique et logiciels comptables. Élaboration des états financiers (Bilan, Compte de résultat, Flux de trésorerie), déclarations fiscales et sociales (TVA, IS), rapprochements bancaires et conformité SYSCOHADA.
+                      Tenue de la comptabilité générale (journaux, grand livre), déclarations fiscales et sociales (TVA, IS, cotisations), rapprochements bancaires et élaboration des états financiers (bilan, compte de résultat, flux de trésorerie) selon les normes SYSCOHADA. Formation de plus de 500 étudiants à la bureautique et aux logiciels comptables.
                     </p>
                     <div className="flex flex-wrap gap-2">
                       <span className="text-[11px] font-mono bg-neige px-2.5 py-1 rounded-lg text-graphite/70">États Financiers</span>
                       <span className="text-[11px] font-mono bg-neige px-2.5 py-1 rounded-lg text-graphite/70">SYSCOHADA</span>
-                      <span className="text-[11px] font-mono bg-neige px-2.5 py-1 rounded-lg text-graphite/70">Logiciels Comptables</span>
+                      <span className="text-[11px] font-mono bg-neige px-2.5 py-1 rounded-lg text-graphite/70">500+ Étudiants Formés</span>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Expérience 3: Cabinet 3A (Afric Audit and Accounting) */}
+              {/* Expérience 3: AFRIC AUDIT AND ACCOUNTING */}
               <div className="experience-card-item relative flex flex-col md:flex-row items-center">
                 <div className="timeline-dot-2 absolute left-5 md:left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-white border-4 border-corail shadow-coral-glow z-10" />
 
                 <div className="w-full md:w-[45%] md:pr-10 pl-12 md:pl-0 md:text-right">
                   <div className="card-experience p-8 rounded-2.5rem bg-white border border-graphite/5 shadow-subtle hover:border-corail/40">
                     <span className="inline-block px-3.5 py-1 rounded-full bg-corail/10 text-corail font-mono text-xs font-semibold mb-3">
-                      Janv. 2021 — Sept. 2023
+                      Janvier 2021 — Septembre 2023
                     </span>
                     <h3 className="font-sans font-bold text-2xl text-[#23262D] mb-1">
-                      Assistant-Comptable (Audit Interne & Projets)
+                      Assistant comptable (audit interne et gestion de projet)
                     </h3>
                     <p className="font-sans font-semibold text-corail text-sm mb-4">
-                      AFRIC AUDIT AND ACCOUNTING (Cabinet 3A) &bull; Lomé
+                      AFRIC AUDIT AND ACCOUNTING &bull; Lomé, Togo
                     </p>
                     <p className="text-graphite/80 text-sm leading-relaxed mb-4">
-                      Enregistrement comptable sous Sage 100, élaboration des bulletins de paie, conformité LAB/FT (lutte anti-blanchiment), rédaction de rapports d'audit interne et conception des plans de projet avec suivi rigoureux des budgets.
+                      Enregistrement comptable sous Sage 100 et établissement des bulletins de paie. Contrôle de conformité réglementaire et obligations LAB/FT, rédaction de rapports d'audit avec mesures correctives et reporting au Directeur Général. Conception des plans de projet, suivi budgétaire, gestion des risques et relation client.
                     </p>
                     <div className="flex flex-wrap gap-2 md:justify-end">
                       <span className="text-[11px] font-mono bg-neige px-2.5 py-1 rounded-lg text-graphite/70">Sage 100</span>
-                      <span className="text-[11px] font-mono bg-neige px-2.5 py-1 rounded-lg text-graphite/70">Audit Interne</span>
+                      <span className="text-[11px] font-mono bg-neige px-2.5 py-1 rounded-lg text-graphite/70">Audit &amp; LAB/FT</span>
                       <span className="text-[11px] font-mono bg-neige px-2.5 py-1 rounded-lg text-graphite/70">Gestion de Projet</span>
                     </div>
                   </div>
@@ -706,7 +705,7 @@ export default function App() {
                 <div className="hidden md:block w-[45%]" />
               </div>
 
-              {/* Expérience 4: Stage Cabinet 3A & Poste du Togo */}
+              {/* Expérience 4: Stagiaire AFRIC AUDIT AND ACCOUNTING */}
               <div className="experience-card-item relative flex flex-col md:flex-row items-center">
                 <div className="timeline-dot-3 absolute left-5 md:left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-white border-4 border-graphite/40 shadow-sm z-10" />
 
@@ -716,16 +715,16 @@ export default function App() {
                 <div className="w-full md:w-[45%] md:pl-10 pl-12">
                   <div className="card-experience p-6 rounded-2rem bg-neige border border-dashed border-graphite/20 shadow-sm">
                     <span className="inline-block px-3 py-0.5 rounded-full bg-[#23262D]/5 text-graphite font-mono text-xs font-semibold mb-2">
-                      Fév. 2020 — Nov. 2020
+                      Février 2020 — Novembre 2020
                     </span>
                     <h4 className="font-sans font-bold text-lg text-[#23262D] mb-1">
-                      Stagiaire-Comptable et Audit Interne
+                      Stagiaire comptable - Audit interne
                     </h4>
                     <p className="font-sans text-xs text-graphite/70 mb-2">
                       AFRIC AUDIT AND ACCOUNTING &bull; Lomé, Togo
                     </p>
                     <p className="text-graphite/70 text-xs leading-relaxed">
-                      Saisie et imputation des pièces comptables sur Sage 100, déclarations fiscales mensuelles, centralisation de la TVA, rapprochements bancaires et assistance aux missions d'audit.
+                      Saisie, vérification, classement et imputation dans Sage 100 Comptabilité, bulletins de paie, calcul des impôts mensuels et centralisation de la TVA. Analyse des comptes, rapprochements bancaires, test des dispositifs de contrôle interne et assistance aux rapports d'audit.
                     </p>
                   </div>
                 </div>
@@ -758,7 +757,133 @@ export default function App() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
-            {/* Compétence 1 */}
+            {/* Compétence 1: Comptabilité & Fiscalité */}
+            <div className="p-8 rounded-2.5rem bg-white border border-graphite/5 shadow-subtle hover:shadow-elevated transition-all flex flex-col justify-between group">
+              <div>
+                <div className="flex items-center justify-between mb-6">
+                  <div className="p-3.5 rounded-2xl bg-corail/10 text-corail group-hover:scale-110 transition-transform">
+                    <TrendingUp size={28} />
+                  </div>
+                  <div className="relative w-20 h-20 flex items-center justify-center">
+                    <svg className="w-full h-full -rotate-90">
+                      <circle cx="40" cy="40" r="32" stroke="#E5E7EB" strokeWidth="6" fill="transparent" />
+                      <circle
+                        className="skill-ring-progress text-corail transition-all duration-1000"
+                        cx="40" cy="40" r="32"
+                        stroke="currentColor"
+                        strokeWidth="6"
+                        strokeDasharray={2 * Math.PI * 32}
+                        strokeDashoffset={2 * Math.PI * 32}
+                        data-percent="95"
+                        strokeLinecap="round"
+                        fill="transparent"
+                      />
+                    </svg>
+                    <span className="skill-counter-val absolute font-mono font-bold text-sm text-[#23262D]" data-target="95">
+                      0%
+                    </span>
+                  </div>
+                </div>
+
+                <h3 className="font-sans font-bold text-xl text-[#23262D] mb-2">
+                  Comptabilité &amp; Fiscalité SYSCOHADA
+                </h3>
+                <p className="text-sm text-graphite/70 leading-relaxed mb-4">
+                  Comptabilité des entreprises (SYSCOHADA), déclarations fiscales et sociales périodiques, centralisation de la TVA, rapprochements bancaires, clôtures mensuelles/annuelles et états financiers.
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-graphite/5 flex flex-wrap gap-1.5 font-mono text-[11px] text-corail font-medium">
+                <span className="bg-corail/5 px-2 py-0.5 rounded">SYSCOHADA</span>
+                <span className="bg-corail/5 px-2 py-0.5 rounded">États Financiers</span>
+              </div>
+            </div>
+
+            {/* Compétence 2: Audit Interne & Contrôle */}
+            <div className="p-8 rounded-2.5rem bg-white border border-graphite/5 shadow-subtle hover:shadow-elevated transition-all flex flex-col justify-between group">
+              <div>
+                <div className="flex items-center justify-between mb-6">
+                  <div className="p-3.5 rounded-2xl bg-corail/10 text-corail group-hover:scale-110 transition-transform">
+                    <ShieldCheck size={28} />
+                  </div>
+                  <div className="relative w-20 h-20 flex items-center justify-center">
+                    <svg className="w-full h-full -rotate-90">
+                      <circle cx="40" cy="40" r="32" stroke="#E5E7EB" strokeWidth="6" fill="transparent" />
+                      <circle
+                        className="skill-ring-progress text-corail transition-all duration-1000"
+                        cx="40" cy="40" r="32"
+                        stroke="currentColor"
+                        strokeWidth="6"
+                        strokeDasharray={2 * Math.PI * 32}
+                        strokeDashoffset={2 * Math.PI * 32}
+                        data-percent="92"
+                        strokeLinecap="round"
+                        fill="transparent"
+                      />
+                    </svg>
+                    <span className="skill-counter-val absolute font-mono font-bold text-sm text-[#23262D]" data-target="92">
+                      0%
+                    </span>
+                  </div>
+                </div>
+
+                <h3 className="font-sans font-bold text-xl text-[#23262D] mb-2">
+                  Audit Interne &amp; Contrôle
+                </h3>
+                <p className="text-sm text-graphite/70 leading-relaxed mb-4">
+                  Audit interne et contrôle des procédures, contrôle de conformité et obligations LAB/FT, tests des dispositifs internes, rédaction de rapports d'audit et suivi des actions correctives.
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-graphite/5 flex flex-wrap gap-1.5 font-mono text-[11px] text-corail font-medium">
+                <span className="bg-corail/5 px-2 py-0.5 rounded">Conformité LAB/FT</span>
+                <span className="bg-corail/5 px-2 py-0.5 rounded">Rapports d'Audit</span>
+              </div>
+            </div>
+
+            {/* Compétence 3: Gestion & Coordination */}
+            <div className="p-8 rounded-2.5rem bg-white border border-graphite/5 shadow-subtle hover:shadow-elevated transition-all flex flex-col justify-between group">
+              <div>
+                <div className="flex items-center justify-between mb-6">
+                  <div className="p-3.5 rounded-2xl bg-corail/10 text-corail group-hover:scale-110 transition-transform">
+                    <Briefcase size={28} />
+                  </div>
+                  <div className="relative w-20 h-20 flex items-center justify-center">
+                    <svg className="w-full h-full -rotate-90">
+                      <circle cx="40" cy="40" r="32" stroke="#E5E7EB" strokeWidth="6" fill="transparent" />
+                      <circle
+                        className="skill-ring-progress text-corail transition-all duration-1000"
+                        cx="40" cy="40" r="32"
+                        stroke="currentColor"
+                        strokeWidth="6"
+                        strokeDasharray={2 * Math.PI * 32}
+                        strokeDashoffset={2 * Math.PI * 32}
+                        data-percent="91"
+                        strokeLinecap="round"
+                        fill="transparent"
+                      />
+                    </svg>
+                    <span className="skill-counter-val absolute font-mono font-bold text-sm text-[#23262D]" data-target="91">
+                      0%
+                    </span>
+                  </div>
+                </div>
+
+                <h3 className="font-sans font-bold text-xl text-[#23262D] mb-2">
+                  Gestion de Projets &amp; Coordination
+                </h3>
+                <p className="text-sm text-graphite/70 leading-relaxed mb-4">
+                  Gestion de projets, rédaction d'offres techniques et financières sur appels d'offres, sélection et coordination de consultants externes, et structuration en inclusion financière.
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-graphite/5 flex flex-wrap gap-1.5 font-mono text-[11px] text-corail font-medium">
+                <span className="bg-corail/5 px-2 py-0.5 rounded">Appels d'Offres</span>
+                <span className="bg-corail/5 px-2 py-0.5 rounded">Inclusion Financière</span>
+              </div>
+            </div>
+
+            {/* Compétence 4: Outils Informatiques & Excel Avancé */}
             <div className="p-8 rounded-2.5rem bg-white border border-graphite/5 shadow-subtle hover:shadow-elevated transition-all flex flex-col justify-between group">
               <div>
                 <div className="flex items-center justify-between mb-6">
@@ -787,67 +912,25 @@ export default function App() {
                 </div>
 
                 <h3 className="font-sans font-bold text-xl text-[#23262D] mb-2">
-                  Excel Avancé & Modélisation
+                  Outils Informatiques &amp; Excel Avancé
                 </h3>
                 <p className="text-sm text-graphite/70 leading-relaxed mb-4">
-                  Tableaux de bord dynamiques, formules matricielles complexes, modélisation de plans de trésorerie et automatisation de gestion financière.
+                  Sage 100 Comptabilité, SAARI, Excel niveau avancé (modélisation financière, automatisation de tâches et tableaux de gestion) ainsi que la suite Microsoft Office.
                 </p>
               </div>
 
               <div className="pt-4 border-t border-graphite/5 flex flex-wrap gap-1.5 font-mono text-[11px] text-corail font-medium">
-                <span className="bg-corail/5 px-2 py-0.5 rounded">Dashboarding</span>
-                <span className="bg-corail/5 px-2 py-0.5 rounded">Excel Gestion</span>
+                <span className="bg-corail/5 px-2 py-0.5 rounded">Sage 100 &amp; SAARI</span>
+                <span className="bg-corail/5 px-2 py-0.5 rounded">Excel Avancé</span>
               </div>
             </div>
 
-            {/* Compétence 2 */}
+            {/* Compétence 5: Compétences Complémentaires Digital & Web IA */}
             <div className="p-8 rounded-2.5rem bg-white border border-graphite/5 shadow-subtle hover:shadow-elevated transition-all flex flex-col justify-between group">
               <div>
                 <div className="flex items-center justify-between mb-6">
                   <div className="p-3.5 rounded-2xl bg-corail/10 text-corail group-hover:scale-110 transition-transform">
-                    <TrendingUp size={28} />
-                  </div>
-                  <div className="relative w-20 h-20 flex items-center justify-center">
-                    <svg className="w-full h-full -rotate-90">
-                      <circle cx="40" cy="40" r="32" stroke="#E5E7EB" strokeWidth="6" fill="transparent" />
-                      <circle
-                        className="skill-ring-progress text-corail transition-all duration-1000"
-                        cx="40" cy="40" r="32"
-                        stroke="currentColor"
-                        strokeWidth="6"
-                        strokeDasharray={2 * Math.PI * 32}
-                        strokeDashoffset={2 * Math.PI * 32}
-                        data-percent="92"
-                        strokeLinecap="round"
-                        fill="transparent"
-                      />
-                    </svg>
-                    <span className="skill-counter-val absolute font-mono font-bold text-sm text-[#23262D]" data-target="92">
-                      0%
-                    </span>
-                  </div>
-                </div>
-
-                <h3 className="font-sans font-bold text-xl text-[#23262D] mb-2">
-                  Comptabilité & Inclusion Financière
-                </h3>
-                <p className="text-sm text-graphite/70 leading-relaxed mb-4">
-                  Conformité SYSCOHADA, déclarations fiscales et sociales, centralisation TVA, rapprochements bancaires et structuration des microfinances & PME.
-                </p>
-              </div>
-
-              <div className="pt-4 border-t border-graphite/5 flex flex-wrap gap-1.5 font-mono text-[11px] text-corail font-medium">
-                <span className="bg-corail/5 px-2 py-0.5 rounded">Sage 100 / SAARI</span>
-                <span className="bg-corail/5 px-2 py-0.5 rounded">SYSCOHADA</span>
-              </div>
-            </div>
-
-            {/* Compétence 3 */}
-            <div className="p-8 rounded-2.5rem bg-white border border-graphite/5 shadow-subtle hover:shadow-elevated transition-all flex flex-col justify-between group">
-              <div>
-                <div className="flex items-center justify-between mb-6">
-                  <div className="p-3.5 rounded-2xl bg-corail/10 text-corail group-hover:scale-110 transition-transform">
-                    <Video size={28} />
+                    <Code size={28} />
                   </div>
                   <div className="relative w-20 h-20 flex items-center justify-center">
                     <svg className="w-full h-full -rotate-90">
@@ -871,63 +954,21 @@ export default function App() {
                 </div>
 
                 <h3 className="font-sans font-bold text-xl text-[#23262D] mb-2">
-                  Montage & Vidéos IA (TikTok Faceless)
+                  Digital, Vidéo &amp; Conception Web IA
                 </h3>
                 <p className="text-sm text-graphite/70 leading-relaxed mb-4">
-                  Stratégie de contenu sans visage sur TikTok, scripting assisté par IA, voix de synthèse professionnelles, Canva, Photoshop et montage dynamique.
+                  Canva et Photoshop, production vidéo et stratégie de contenu sur les réseaux sociaux (TikTok Faceless), conception web et déploiement d'outils d'automatisation par IA.
                 </p>
               </div>
 
               <div className="pt-4 border-t border-graphite/5 flex flex-wrap gap-1.5 font-mono text-[11px] text-corail font-medium">
-                <span className="bg-corail/5 px-2 py-0.5 rounded">TikTok Faceless</span>
-                <span className="bg-corail/5 px-2 py-0.5 rounded">Production IA</span>
+                <span className="bg-corail/5 px-2 py-0.5 rounded">Canva &amp; Photoshop</span>
+                <span className="bg-corail/5 px-2 py-0.5 rounded">Web &amp; IA</span>
               </div>
             </div>
 
-            {/* Compétence 4 */}
+            {/* Compétence 6: Composition & Arrangement Musical IA avec lecteur réel */}
             <div className="p-8 rounded-2.5rem bg-white border border-graphite/5 shadow-subtle hover:shadow-elevated transition-all flex flex-col justify-between group">
-              <div>
-                <div className="flex items-center justify-between mb-6">
-                  <div className="p-3.5 rounded-2xl bg-corail/10 text-corail group-hover:scale-110 transition-transform">
-                    <Code size={28} />
-                  </div>
-                  <div className="relative w-20 h-20 flex items-center justify-center">
-                    <svg className="w-full h-full -rotate-90">
-                      <circle cx="40" cy="40" r="32" stroke="#E5E7EB" strokeWidth="6" fill="transparent" />
-                      <circle
-                        className="skill-ring-progress text-corail transition-all duration-1000"
-                        cx="40" cy="40" r="32"
-                        stroke="currentColor"
-                        strokeWidth="6"
-                        strokeDasharray={2 * Math.PI * 32}
-                        strokeDashoffset={2 * Math.PI * 32}
-                        data-percent="85"
-                        strokeLinecap="round"
-                        fill="transparent"
-                      />
-                    </svg>
-                    <span className="skill-counter-val absolute font-mono font-bold text-sm text-[#23262D]" data-target="85">
-                      0%
-                    </span>
-                  </div>
-                </div>
-
-                <h3 className="font-sans font-bold text-xl text-[#23262D] mb-2">
-                  Conception Web & Outils d'Automatisation IA
-                </h3>
-                <p className="text-sm text-graphite/70 leading-relaxed mb-4">
-                  Développement de sites web modernes assisté par l'IA, conception d'interfaces professionnelles et automatisation de processus métier.
-                </p>
-              </div>
-
-              <div className="pt-4 border-t border-graphite/5 flex flex-wrap gap-1.5 font-mono text-[11px] text-corail font-medium">
-                <span className="bg-corail/5 px-2 py-0.5 rounded">Sites Web IA</span>
-                <span className="bg-corail/5 px-2 py-0.5 rounded">Productivité</span>
-              </div>
-            </div>
-
-            {/* Compétence 5: Avec le vrai MP3 "Hymne CCACJ" */}
-            <div className="p-8 rounded-2.5rem bg-white border border-graphite/5 shadow-subtle hover:shadow-elevated transition-all flex flex-col justify-between group md:col-span-2 lg:col-span-1">
               <div>
                 <div className="flex items-center justify-between mb-6">
                   <div className="p-3.5 rounded-2xl bg-corail/10 text-corail group-hover:scale-110 transition-transform">
@@ -1032,7 +1073,7 @@ export default function App() {
 
           <div className="space-y-6">
 
-            {/* Diplôme 1: Licence en Comptabilité Contrôle Audit */}
+            {/* Diplôme 1: Licence en Sciences de Gestion - Comptabilité Contrôle Audit */}
             <div className="education-card p-6 sm:p-8 rounded-2rem sm:rounded-2.5rem bg-[#2E323D] border border-white/20 hover:border-corail/60 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-5 sm:gap-6 shadow-elevated">
               <div className="flex items-start gap-4 sm:gap-5">
                 <div className="p-3.5 rounded-2xl bg-corail/25 text-corail shrink-0 mt-1 border border-corail/30">
@@ -1043,13 +1084,13 @@ export default function App() {
                     Décembre 2023 &bull; Diplôme Universitaire
                   </span>
                   <h3 className="font-sans font-extrabold text-xl sm:text-2xl text-white mb-1.5 tracking-tight">
-                    LICENCE en Comptabilité Contrôle Audit
+                    Licence en Sciences de Gestion - Comptabilité Contrôle Audit
                   </h3>
                   <p className="font-sans text-white text-sm sm:text-base font-bold">
                     Université de Lomé (FASEG) &bull; Lomé, Togo
                   </p>
                   <p className="text-xs sm:text-sm text-white/90 mt-2 max-w-lg leading-relaxed font-normal">
-                    Comptabilité générale et des sociétés, contrôle de gestion, audit financier, fiscalité et conformité SYSCOHADA.
+                    Comptabilité générale et des sociétés, contrôle de gestion, audit financier et interne, fiscalité et conformité SYSCOHADA.
                   </p>
                 </div>
               </div>
@@ -1060,7 +1101,7 @@ export default function App() {
               </div>
             </div>
 
-            {/* Diplôme 2: Baccalauréat Scientifique Série D (LISIBILITÉ MAXIMISÉE) */}
+            {/* Diplôme 2: Baccalauréat de l'Enseignement Secondaire, Série D */}
             <div className="education-card p-6 sm:p-8 rounded-2rem sm:rounded-2.5rem bg-[#2E323D] border border-white/20 hover:border-corail/60 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-5 sm:gap-6 shadow-elevated">
               <div className="flex items-start gap-4 sm:gap-5">
                 <div className="p-3.5 rounded-2xl bg-corail/25 text-corail shrink-0 mt-1 border border-corail/30">
@@ -1071,7 +1112,7 @@ export default function App() {
                     Juillet 2019 &bull; Diplôme d'État Secondaire
                   </span>
                   <h3 className="font-sans font-extrabold text-xl sm:text-2xl text-white mb-1.5 tracking-tight">
-                    BACCALAURÉAT Série D (Scientifique)
+                    Baccalauréat de l'Enseignement Secondaire, Série D
                   </h3>
                   <p className="font-sans text-white text-sm sm:text-base font-bold">
                     Lycée Adidogomé 1 &bull; Lomé, Togo
@@ -1088,31 +1129,100 @@ export default function App() {
               </div>
             </div>
 
-            {/* Formation Continue & Spécialisations */}
-            <div className="education-card p-6 sm:p-8 rounded-2rem sm:rounded-2.5rem bg-[#2E323D] border border-white/20 hover:border-corail/60 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-5 sm:gap-6 shadow-elevated">
-              <div className="flex items-start gap-4 sm:gap-5">
-                <div className="p-3.5 rounded-2xl bg-corail/25 text-corail shrink-0 mt-1 border border-corail/30">
-                  <Sparkles size={28} />
+            {/* Certifications et Formations Complémentaires */}
+            <div className="education-card p-6 sm:p-8 rounded-2rem sm:rounded-2.5rem bg-[#2E323D] border border-white/20 hover:border-corail/60 transition-all shadow-elevated">
+              <div className="flex items-start gap-4 sm:gap-5 mb-5">
+                <div className="p-3.5 rounded-2xl bg-corail/25 text-corail shrink-0 border border-corail/30">
+                  <Award size={28} />
                 </div>
                 <div>
                   <span className="font-mono text-xs text-corail uppercase tracking-widest font-bold block mb-1">
-                    Formation Continue &bull; Veille Permanente
+                    Certifications &amp; Attestations
                   </span>
-                  <h3 className="font-sans font-extrabold text-xl sm:text-2xl text-white mb-1.5 tracking-tight">
-                    Spécialisations en Logiciels Comptables & Outils IA
+                  <h3 className="font-sans font-extrabold text-xl sm:text-2xl text-white tracking-tight">
+                    Certifications et Formations Complémentaires
                   </h3>
-                  <p className="font-sans text-white text-sm sm:text-base font-bold">
-                    Sage 100, SAARI, Excel Avancé de Gestion, Multimédia IA & Web
-                  </p>
-                  <p className="text-xs sm:text-sm text-white/90 mt-2 max-w-lg leading-relaxed font-normal">
-                    Perfectionnement continu des pratiques comptables d'entreprise, intégration des technologies d'intelligence artificielle et création numérique.
-                  </p>
                 </div>
               </div>
-              <div className="shrink-0 self-start sm:self-auto">
-                <span className="px-4 py-1.5 rounded-full bg-corail/20 border border-corail/50 text-corail font-mono text-xs font-bold inline-block">
-                  En Cours Continu
-                </span>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:pl-16">
+                <div className="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-3">
+                  <CheckCircle2 size={18} className="text-corail shrink-0 mt-0.5" />
+                  <span className="text-xs sm:text-sm text-white/95 leading-snug font-medium">
+                    Certificat en « Technique de Prise de Parole en Public (Art Oratoire) »
+                  </span>
+                </div>
+                <div className="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-3">
+                  <CheckCircle2 size={18} className="text-corail shrink-0 mt-0.5" />
+                  <span className="text-xs sm:text-sm text-white/95 leading-snug font-medium">
+                    Formation pratique sur « la Comptabilité Pratique d'Entreprise et SAARI »
+                  </span>
+                </div>
+                <div className="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-3">
+                  <CheckCircle2 size={18} className="text-corail shrink-0 mt-0.5" />
+                  <span className="text-xs sm:text-sm text-white/95 leading-snug font-medium">
+                    Formation courte sur « la Mise en Place de la Comptabilité dans une PME »
+                  </span>
+                </div>
+                <div className="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-3">
+                  <CheckCircle2 size={18} className="text-corail shrink-0 mt-0.5" />
+                  <span className="text-xs sm:text-sm text-white/95 leading-snug font-medium">
+                    Formation sur « l'Automatisation de tâches avec Excel »
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Langues & Centres d'Intérêt */}
+            <div className="education-card grid grid-cols-1 md:grid-cols-2 gap-6">
+              {/* Langues */}
+              <div className="p-6 sm:p-7 rounded-2rem bg-[#2E323D] border border-white/20 shadow-elevated">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="p-2.5 rounded-xl bg-corail/25 text-corail border border-corail/30">
+                    <Languages size={20} />
+                  </div>
+                  <h3 className="font-sans font-bold text-lg text-white">Langues Maîtrisées</h3>
+                </div>
+                <div className="space-y-3 text-xs sm:text-sm">
+                  <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-2">
+                    <span className="font-bold text-white">Français</span>
+                    <span className="font-mono text-[11px] text-white/85">
+                      Lire <strong className="text-corail">5/5</strong> &bull; Parler <strong className="text-corail">4/5</strong> &bull; Écrire <strong className="text-corail">4/5</strong>
+                    </span>
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-2">
+                    <span className="font-bold text-white">Anglais</span>
+                    <span className="font-mono text-[11px] text-white/85">
+                      Lire <strong className="text-corail">3/5</strong> &bull; Parler <strong className="text-corail">2/5</strong> &bull; Écrire <strong className="text-corail">2/5</strong>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Centres d'intérêt & Références */}
+              <div className="p-6 sm:p-7 rounded-2rem bg-[#2E323D] border border-white/20 shadow-elevated flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="p-2.5 rounded-xl bg-corail/25 text-corail border border-corail/30">
+                      <BookOpen size={20} />
+                    </div>
+                    <h3 className="font-sans font-bold text-lg text-white">Centres d'Intérêt</h3>
+                  </div>
+                  <div className="flex flex-wrap gap-2.5 mb-4">
+                    <span className="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-white text-xs font-medium">
+                      Voyage (tourisme)
+                    </span>
+                    <span className="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-white text-xs font-medium">
+                      Lecture (ouvrages professionnels &amp; historiques)
+                    </span>
+                    <span className="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-white text-xs font-medium">
+                      Football
+                    </span>
+                  </div>
+                </div>
+                <p className="text-xs font-mono text-white/75 pt-3 border-t border-white/10">
+                  Références professionnelles disponibles sur demande.
+                </p>
               </div>
             </div>
 
@@ -1283,10 +1393,11 @@ export default function App() {
                         <option value="" disabled hidden>
                           -- Sélectionnez un objet dans la liste --
                         </option>
-                        <option value="Mission de Gestion Financière">Mission de Gestion Financière</option>
-                        <option value="Formation Excel Avancé / Logiciels">Formation Excel Avancé / Logiciels</option>
-                        <option value="Inclusion Financière & Accompagnement PME">Inclusion Financière & Accompagnement PME</option>
-                        <option value="Projet Multimédia & IA">Projet Multimédia & IA</option>
+                        <option value="Mission de Comptabilité & Gestion Financière">Mission de Comptabilité &amp; Gestion Financière</option>
+                        <option value="Audit Interne, Contrôle & Conformité">Audit Interne, Contrôle &amp; Conformité</option>
+                        <option value="Appel d'Offres, Projet & Inclusion Financière">Appel d'Offres, Projet &amp; Inclusion Financière</option>
+                        <option value="Formation Excel Avancé / Logiciels Comptables">Formation Excel Avancé / Logiciels Comptables</option>
+                        <option value="Projet Digital, Vidéo & Automatisation IA">Projet Digital, Vidéo &amp; Automatisation IA</option>
                         <option value="Autre opportunité">Autre opportunité</option>
                       </select>
                     </div>
@@ -1385,7 +1496,7 @@ export default function App() {
               YAWO JEAN-MATHIEU GOMADO
             </span>
             <span className="font-serif italic text-corail text-sm">
-              Comptable &bull; Gérant de Cabinet &bull; Entrepreneur Web
+              Comptable - Audit Interne &bull; Gérant de Cabinet &bull; Entrepreneur Web
             </span>
           </div>
 
